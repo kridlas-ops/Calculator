@@ -22,7 +22,6 @@ namespace Calculator
         private string _error;
         private string _repeatOp;
         private decimal _repeatOperand;
-        private decimal? _memory;
 
         public event EventHandler Changed;
 
@@ -52,21 +51,6 @@ namespace Calculator
         public bool HasError
         {
             get { return _error != null; }
-        }
-
-        public bool HasMemory
-        {
-            get { return _memory.HasValue; }
-        }
-
-        public decimal MemoryValue
-        {
-            get { return _memory.GetValueOrDefault(); }
-        }
-
-        public string MemoryText
-        {
-            get { return _memory.HasValue ? FormatValue(_memory.Value) : string.Empty; }
         }
 
         public void InputDigit(int digit)
@@ -387,98 +371,6 @@ namespace Calculator
                 _typing = false;
                 OnChanged();
             }
-        }
-
-        public void MemoryClear()
-        {
-            if (!_memory.HasValue)
-            {
-                return;
-            }
-
-            _memory = null;
-            OnChanged();
-        }
-
-        public void MemoryRecall()
-        {
-            if (!_memory.HasValue)
-            {
-                return;
-            }
-
-            if (_error != null)
-            {
-                ResetAll();
-            }
-
-            _display = _memory.Value.ToString(Invariant);
-            _typing = false;
-            _error = null;
-            _justEvaluated = false;
-
-            if (_pendingOp == null)
-            {
-                _expression = string.Empty;
-                _waiting = true;
-            }
-            else
-            {
-                _waiting = false;
-            }
-
-            OnChanged();
-        }
-
-        public void MemoryStore()
-        {
-            if (_error != null)
-            {
-                return;
-            }
-
-            _memory = CurrentValue;
-            OnChanged();
-        }
-
-        public void MemoryAdd()
-        {
-            if (_error != null)
-            {
-                return;
-            }
-
-            try
-            {
-                _memory = _memory.GetValueOrDefault() + CurrentValue;
-            }
-            catch (OverflowException)
-            {
-                SetError("Переполнение");
-                return;
-            }
-
-            OnChanged();
-        }
-
-        public void MemorySubtract()
-        {
-            if (_error != null)
-            {
-                return;
-            }
-
-            try
-            {
-                _memory = _memory.GetValueOrDefault() - CurrentValue;
-            }
-            catch (OverflowException)
-            {
-                SetError("Переполнение");
-                return;
-            }
-
-            OnChanged();
         }
 
         private decimal CurrentValue

@@ -60,23 +60,6 @@ internal static class EngineTests
         divideByZero.InputDigit(4);
         Check("error clears on digit", divideByZero.DisplayText, "4");
 
-        CalculatorEngine memory = new CalculatorEngine();
-        memory.InputDigit(8);
-        memory.MemoryStore();
-        memory.ClearAll();
-        memory.MemoryRecall();
-        Check("memory recall", memory.DisplayText, "8");
-        memory.InputDigit(2);
-        memory.MemoryAdd();
-        memory.ClearAll();
-        memory.MemoryRecall();
-        Check("memory add", memory.DisplayText, "10");
-        memory.MemoryClear();
-        if (memory.HasMemory)
-        {
-            Fail("memory clear", "no memory", "has memory");
-        }
-
         CalculatorEngine third = new CalculatorEngine();
         third.InputDigit(1);
         third.SetOperator("/");

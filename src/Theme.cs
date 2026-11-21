@@ -51,9 +51,6 @@ namespace Calculator
         public static readonly Font AccentFont = new Font(TextFamily, 20f, FontStyle.Regular,
             GraphicsUnit.Point);
 
-        public static readonly Font MemoryFont = new Font(TextFamily, 9.5f, FontStyle.Regular,
-            GraphicsUnit.Point);
-
         public static readonly Font DialogFont = new Font(TextFamily, 10.5f, FontStyle.Regular,
             GraphicsUnit.Point);
 

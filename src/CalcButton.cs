@@ -18,7 +18,6 @@ namespace Calculator
         None,
         Menu,
         Backspace,
-        Chevron,
         Info
     }
 
@@ -244,14 +243,6 @@ namespace Calculator
                         float xo = 0.4f * scale;
                         g.DrawLine(pen, cx - xs + xo, cy - xs, cx + xs + xo, cy + xs);
                         g.DrawLine(pen, cx - xs + xo, cy + xs, cx + xs + xo, cy - xs);
-                        break;
-                    }
-
-                    case KeyIcon.Chevron:
-                    {
-                        float half = 3.8f * scale;
-                        g.DrawLine(pen, cx - half, cy - 1.6f * scale, cx, cy + 1.8f * scale);
-                        g.DrawLine(pen, cx, cy + 1.8f * scale, cx + half, cy - 1.6f * scale);
                         break;
                     }
 

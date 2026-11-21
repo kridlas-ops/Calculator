@@ -14,12 +14,8 @@ namespace Calculator
         private Label _resultLabel;
         private CalcButton _hamburger;
         private CalcButton _infoButton;
-        private CalcButton _memoryClear;
-        private CalcButton _memoryRecall;
-        private CalcButton _memoryChevron;
 
         private ContextMenuStrip _mainMenu;
-        private ContextMenuStrip _memoryMenu;
         private Font _resultFont;
         private string _fitText;
         private int _fitWidth;
@@ -30,8 +26,8 @@ namespace Calculator
             BackColor = Theme.Background;
             ForeColor = Theme.Text;
             Font = Theme.DialogFont;
-            ClientSize = new Size(332, 498);
-            MinimumSize = new Size(320, 520);
+            ClientSize = new Size(332, 466);
+            MinimumSize = new Size(320, 488);
             MaximumSize = new Size(620, 900);
             StartPosition = FormStartPosition.CenterScreen;
             AutoScaleMode = AutoScaleMode.Dpi;
@@ -69,14 +65,13 @@ namespace Calculator
             root.Dock = DockStyle.Fill;
             root.BackColor = Theme.Background;
             root.ColumnCount = 1;
-            root.RowCount = 5;
+            root.RowCount = 4;
             root.Padding = new Padding(0);
             root.Margin = new Padding(0);
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 46f));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 18f));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 76f));
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 32f));
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
 
             Panel toolbar = new Panel();
@@ -137,37 +132,6 @@ namespace Calculator
             _resultLabel.Padding = new Padding(0, 0, 15, 0);
             _resultLabel.UseMnemonic = false;
 
-            BufferedTable memory = new BufferedTable();
-            memory.Dock = DockStyle.Fill;
-            memory.BackColor = Theme.Background;
-            memory.ColumnCount = 6;
-            memory.RowCount = 1;
-            memory.Padding = new Padding(2, 0, 2, 0);
-            memory.Margin = new Padding(0);
-            for (int i = 0; i < 6; i++)
-            {
-                memory.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / 6f));
-            }
-
-            memory.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
-
-            _memoryClear = AddMemoryKey(memory, 0, "MC", delegate { _engine.MemoryClear(); });
-            _memoryRecall = AddMemoryKey(memory, 1, "MR", delegate { _engine.MemoryRecall(); });
-            AddMemoryKey(memory, 2, "M+", delegate { _engine.MemoryAdd(); });
-            AddMemoryKey(memory, 3, "M−", delegate { _engine.MemorySubtract(); });
-            AddMemoryKey(memory, 4, "MS", delegate { _engine.MemoryStore(); });
-
-            _memoryChevron = new CalcButton();
-            _memoryChevron.Style = KeyStyle.Ghost;
-            _memoryChevron.Icon = KeyIcon.Chevron;
-            _memoryChevron.Font = Theme.MemoryFont;
-            _memoryChevron.ForeColor = Theme.TextSecondary;
-            _memoryChevron.Dock = DockStyle.Fill;
-            _memoryChevron.Margin = new Padding(1, 0, 1, 0);
-            _memoryChevron.AccessibleName = "Список памяти";
-            _memoryChevron.Click += delegate { ShowMemoryMenu(); };
-            memory.Controls.Add(_memoryChevron, 5, 0);
-
             BufferedTable keypad = new BufferedTable();
             keypad.Dock = DockStyle.Fill;
             keypad.BackColor = Theme.Background;
@@ -213,8 +177,8 @@ namespace Calculator
             AddKey(keypad, 3, 3, "−", Theme.KeyFont, KeyStyle.Number,
                 delegate { _engine.SetOperator("-"); }, "Вычитание");
 
-            AddKey(keypad, 0, 4, "+/−", Theme.KeyFont, KeyStyle.Number,
-                delegate { _engine.ToggleSign(); }, "Сменить знак");
+            AddKey(keypad, 0, 4, "+", Theme.KeyFont, KeyStyle.Number,
+                delegate { _engine.SetOperator("+"); }, "Сложение");
             AddKey(keypad, 1, 4, "0", Theme.KeyFont, KeyStyle.Number, DigitHandler(0), "0");
             AddKey(keypad, 2, 4, ",", Theme.KeyFont, KeyStyle.Number,
                 delegate { _engine.InputDecimalSeparator(); }, "Запятая");
@@ -224,8 +188,7 @@ namespace Calculator
             root.Controls.Add(toolbar, 0, 0);
             root.Controls.Add(_expressionLabel, 0, 1);
             root.Controls.Add(_resultLabel, 0, 2);
-            root.Controls.Add(memory, 0, 3);
-            root.Controls.Add(keypad, 0, 4);
+            root.Controls.Add(keypad, 0, 3);
 
             Controls.Add(root);
         }
@@ -249,21 +212,6 @@ namespace Calculator
             return button;
         }
 
-        private CalcButton AddMemoryKey(TableLayoutPanel panel, int column, string text, EventHandler onClick)
-        {
-            CalcButton button = new CalcButton();
-            button.Text = text;
-            button.Font = Theme.MemoryFont;
-            button.Style = KeyStyle.Ghost;
-            button.ForeColor = Theme.TextSecondary;
-            button.Dock = DockStyle.Fill;
-            button.Margin = new Padding(1, 0, 1, 0);
-            button.AccessibleName = text;
-            button.Click += onClick;
-            panel.Controls.Add(button, column, 0);
-            return button;
-        }
-
         private EventHandler DigitHandler(int digit)
         {
             return delegate { _engine.InputDigit(digit); };
@@ -275,11 +223,6 @@ namespace Calculator
             _expressionLabel.Text = _engine.ExpressionText;
             _resultLabel.Text = _engine.DisplayText;
             FitResultFont();
-
-            bool hasMemory = _engine.HasMemory;
-            _memoryClear.Enabled = hasMemory;
-            _memoryRecall.Enabled = hasMemory;
-            _memoryChevron.Enabled = hasMemory;
         }
 
         private void FitResultFont()
@@ -368,46 +311,11 @@ namespace Calculator
             _mainMenu.Show(_hamburger, new Point(0, _hamburger.Height + 2));
         }
 
-        private void ShowMemoryMenu()
-        {
-            if (!_engine.HasMemory)
-            {
-                return;
-            }
-
-            if (_memoryMenu != null)
-            {
-                _memoryMenu.Dispose();
-            }
-
-            _memoryMenu = new ContextMenuStrip();
-            _memoryMenu.Renderer = new DarkMenuRenderer();
-            _memoryMenu.BackColor = Theme.MenuBackground;
-            _memoryMenu.ForeColor = Theme.Text;
-            _memoryMenu.Font = Theme.DialogFont;
-            _memoryMenu.ShowImageMargin = false;
-            _memoryMenu.ShowCheckMargin = false;
-            _memoryMenu.Padding = new Padding(0, 4, 0, 4);
-
-            ToolStripMenuItem recall = new ToolStripMenuItem(_engine.MemoryText);
-            recall.Padding = new Padding(2, 4, 2, 4);
-            recall.Click += delegate { _engine.MemoryRecall(); };
-
-            ToolStripMenuItem clear = new ToolStripMenuItem("Очистить память");
-            clear.Padding = new Padding(2, 4, 2, 4);
-            clear.Click += delegate { _engine.MemoryClear(); };
-
-            _memoryMenu.Items.Add(recall);
-            _memoryMenu.Items.Add(new ToolStripSeparator());
-            _memoryMenu.Items.Add(clear);
-            _memoryMenu.Show(_memoryChevron, new Point(0, _memoryChevron.Height + 2));
-        }
-
         private void ShowInfo()
         {
             string version = Application.ProductVersion;
             string body = "Простой калькулятор для Windows 11.\r\n\r\n" +
-                          "Сложение, вычитание, умножение, деление, проценты и память — " +
+                          "Сложение, вычитание, умножение, деление и проценты — " +
                           "без лишних функций.\r\n\r\n" +
                           "Версия " + version + " · .NET Framework 4.8";
             using (InfoForm form = new InfoForm("О программе", "Калькулятор " + version, body, false))
@@ -451,7 +359,7 @@ namespace Calculator
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            if ((_mainMenu != null && _mainMenu.Visible) || (_memoryMenu != null && _memoryMenu.Visible))
+            if (_mainMenu != null && _mainMenu.Visible)
             {
                 return base.ProcessCmdKey(ref msg, keyData);
             }
@@ -637,12 +545,6 @@ namespace Calculator
             {
                 _mainMenu.Dispose();
                 _mainMenu = null;
-            }
-
-            if (_memoryMenu != null)
-            {
-                _memoryMenu.Dispose();
-                _memoryMenu = null;
             }
 
             if (_resultFont != null)
