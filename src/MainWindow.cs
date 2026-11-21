@@ -153,11 +153,11 @@ namespace Calculator
                 delegate { _engine.Percent(); }, "Процент");
             AddKey(keypad, 1, 0, "CE", Theme.SmallKeyFont, KeyStyle.Function,
                 delegate { _engine.ClearEntry(); }, "Очистить ввод");
-            AddKey(keypad, 2, 0, "C", Theme.SmallKeyFont, KeyStyle.Function,
-                delegate { _engine.ClearAll(); }, "Очистить всё");
-            CalcButton backspace = AddKey(keypad, 3, 0, string.Empty, Theme.SmallKeyFont, KeyStyle.Function,
+            CalcButton backspace = AddKey(keypad, 2, 0, string.Empty, Theme.SmallKeyFont, KeyStyle.Function,
                 delegate { _engine.Backspace(); }, "Удалить символ");
             backspace.Icon = KeyIcon.Backspace;
+            AddKey(keypad, 3, 0, "×", Theme.KeyFont, KeyStyle.Number,
+                delegate { _engine.SetOperator("*"); }, "Умножение");
 
             AddKey(keypad, 0, 1, "7", Theme.KeyFont, KeyStyle.Number, DigitHandler(7), "7");
             AddKey(keypad, 1, 1, "8", Theme.KeyFont, KeyStyle.Number, DigitHandler(8), "8");
@@ -168,18 +168,17 @@ namespace Calculator
             AddKey(keypad, 0, 2, "4", Theme.KeyFont, KeyStyle.Number, DigitHandler(4), "4");
             AddKey(keypad, 1, 2, "5", Theme.KeyFont, KeyStyle.Number, DigitHandler(5), "5");
             AddKey(keypad, 2, 2, "6", Theme.KeyFont, KeyStyle.Number, DigitHandler(6), "6");
-            AddKey(keypad, 3, 2, "×", Theme.KeyFont, KeyStyle.Number,
-                delegate { _engine.SetOperator("*"); }, "Умножение");
+            AddKey(keypad, 3, 2, "−", Theme.KeyFont, KeyStyle.Number,
+                delegate { _engine.SetOperator("-"); }, "Вычитание");
 
             AddKey(keypad, 0, 3, "1", Theme.KeyFont, KeyStyle.Number, DigitHandler(1), "1");
             AddKey(keypad, 1, 3, "2", Theme.KeyFont, KeyStyle.Number, DigitHandler(2), "2");
             AddKey(keypad, 2, 3, "3", Theme.KeyFont, KeyStyle.Number, DigitHandler(3), "3");
-            AddKey(keypad, 3, 3, "−", Theme.KeyFont, KeyStyle.Number,
-                delegate { _engine.SetOperator("-"); }, "Вычитание");
-
-            AddKey(keypad, 0, 4, "+", Theme.KeyFont, KeyStyle.Number,
+            AddKey(keypad, 3, 3, "+", Theme.KeyFont, KeyStyle.Number,
                 delegate { _engine.SetOperator("+"); }, "Сложение");
-            AddKey(keypad, 1, 4, "0", Theme.KeyFont, KeyStyle.Number, DigitHandler(0), "0");
+
+            CalcButton zero = AddKey(keypad, 0, 4, "0", Theme.KeyFont, KeyStyle.Number, DigitHandler(0), "0");
+            keypad.SetColumnSpan(zero, 2);
             AddKey(keypad, 2, 4, ",", Theme.KeyFont, KeyStyle.Number,
                 delegate { _engine.InputDecimalSeparator(); }, "Запятая");
             AddKey(keypad, 3, 4, "=", Theme.AccentFont, KeyStyle.Accent,
