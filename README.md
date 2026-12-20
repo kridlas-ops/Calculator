@@ -1,10 +1,10 @@
-﻿# Калькулятор для Windows 11
+# Калькулятор для Windows 11
 
 Простой калькулятор в стиле стандартного приложения Windows 11: тёмная тема, крупный дисплей, кнопки со скруглёнными углами и голубая кнопка «=». Только базовые операции — без инженерных функций.
 
 Максимально простой и удобный калькулятор с большими кнопками для Windows.
 
-Версия 1.1.
+Версия 1.2.
 
 ![Скриншот калькулятора](docs/screenshot.png)
 
@@ -70,7 +70,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\run-tests.ps1
 | `src/Native.cs` | Тёмный заголовок окна Windows 11 и чтение раскладки клавиатуры |
 | `src/AssemblyInfo.cs` | Версия, название и описание файла |
 | `tests/EngineTests.cs` | Тесты логики вычислений |
-| `tools/make-icon.ps1` | Сборка `Calculator.ico` из `assets/app-icon.png` |
+| `tools/make-icon.ps1` | Рисует `Calculator.ico` (простая иконка, без исходной картинки) |
 | `tools/screenshot.ps1` | Снимок окна для документации |
 | `app.manifest` | Манифест: DPI-awareness, поддержка Windows 10/11 |
 

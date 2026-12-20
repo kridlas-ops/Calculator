@@ -1,22 +1,9 @@
 # Сборка
 /Calculator.exe
 /tests/EngineTests.exe
-/bin/
-/obj/
-/artifacts/
-
-# Visual Studio / VS Code
-.vs/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
 
 # Снимки экрана, созданные tools\screenshot.ps1
 /screenshots/
-
-# Локальная инструкция по публикации
-/PUBLISH.md
 
 # Временные файлы Windows
 Thumbs.db
